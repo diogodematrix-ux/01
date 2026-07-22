@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assinatura Exclusiva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1f1420;
+    --panel: #2b1d2e;
+    --panel-light: #382539;
+    --gold: #c9a24b;
+    --gold-soft: #e4c988;
+    --rose: #b76e79;
+    --cream: #f3e9e1;
+    --muted: #b9a8ae;
+    --line: rgba(201,162,75,0.35);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: radial-gradient(ellipse at top, #2a1b2b 0%, var(--bg) 55%);
+    color: var(--cream);
+    font-family: 'Manrope', sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3{
+    font-family: 'Playfair Display', serif;
+    margin:0;
+    letter-spacing: 0.01em;
+  }
+
+  a{ text-decoration:none; }
+
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 28px 32px;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .brand{
+    font-family:'Playfair Display', serif;
+    font-size: 22px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+  .brand span{ color: var(--cream); font-style: italic; font-weight: 500; }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand-icon{
+    width: 34px; height:34px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background: linear-gradient(135deg, rgba(201,162,75,0.35), rgba(183,110,121,0.25));
+    border: 1px solid var(--line);
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold-soft);
+    font-size:15px;
+  }
+
+  .countdown-pill{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background: linear-gradient(135deg, rgba(201,162,75,0.15), rgba(183,110,121,0.15));
+    border: 1px solid var(--line);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--gold-soft);
+  }
+  .countdown-pill strong{
+    font-variant-numeric: tabular-nums;
+    color: var(--cream);
+    font-size:14px;
+    letter-spacing: 0.05em;
+  }
+  .dot{
+    width:6px; height:6px; border-radius:50%;
+    background: var(--rose);
+    box-shadow: 0 0 8px var(--rose);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 40px 32px 90px;
+  }
+  .hero-grid{
+    max-width: 1180px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 64px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    color: var(--rose);
+    font-size:13px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:34px; height:1px;
+    background: var(--gold);
+  }
+  .hero-title{
+    font-size: clamp(38px, 4.6vw, 58px);
+    font-weight:600;
+    line-height:1.08;
+    color: var(--cream);
+  }
+  .hero-title em{
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+  .hero-text{
+    margin-top: 22px;
+    max-width: 460px;
+    color: var(--muted);
+    font-size: 16.5px;
+  }
+  .hero-cta{
+    margin-top: 34px;
+    display:flex;
+    gap:18px;
+    align-items:center;
+  }
+  .btn-primary{
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color: #241627;
+    font-weight: 700;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    letter-spacing: 0.03em;
+    box-shadow: 0 10px 30px -8px rgba(201,162,75,0.55);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 14px 34px -8px rgba(201,162,75,0.7); }
+  .link-secondary{
+    color: var(--cream);
+    font-size:14px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom:2px;
+  }
+
+  /* photo panel */
+  .photo-frame{
+    position:relative;
+    border-radius: 14px;
+    padding: 14px;
+    background: linear-gradient(160deg, rgba(201,162,75,0.18), rgba(183,110,121,0.08));
+    border: 1px solid var(--line);
+  }
+  .photo-inner{
+    aspect-ratio: 4/5;
+    border-radius: 8px;
+    overflow:hidden;
+    background:
+      linear-gradient(160deg, rgba(56,37,57,0.4), rgba(31,20,32,0.9)),
+      repeating-linear-gradient(135deg, #3a2740 0 2px, #33203a 2px 4px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color: var(--muted);
+    font-size:13px;
+    padding: 24px;
+  }
+  .photo-inner span{
+    display:block;
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    font-size:17px;
+    color: var(--gold-soft);
+    margin-bottom:8px;
+  }
+  .photo-caption{
+    position:absolute;
+    bottom: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size:11.5px;
+    color: var(--gold-soft);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .subs-badge{
+    position:absolute;
+    top: -26px;
+    right: -22px;
+    width: 88px; height:88px;
+    border-radius:50%;
+    background: linear-gradient(150deg, var(--gold-soft), var(--rose));
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:#2a1622;
+    box-shadow: 0 14px 30px -10px rgba(0,0,0,0.55);
+    z-index:2;
+  }
+  .subs-badge strong{
+    font-family:'Playfair Display', serif;
+    font-size:19px;
+    line-height:1;
+  }
+  .subs-badge em{
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    font-size:10.5px;
+    margin-top:2px;
+  }
+
+  /* ---------- COUNTDOWN BANNER ---------- */
+  .countdown-banner-wrap{
+    position:relative;
+    max-width: 1180px;
+    margin: 0 auto 56px;
+  }
+  .flash-tag{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform: translateX(-50%);
+    background: var(--bg);
+    border: 1px solid var(--gold);
+    color: var(--gold-soft);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    padding:7px 16px;
+    border-radius:999px;
+    z-index:2;
+    white-space:nowrap;
+  }
+  .countdown-banner{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 32px 42px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(201,162,75,0.16), rgba(183,110,121,0.14));
+    border: 1px solid var(--gold);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+    box-shadow: 0 20px 50px -20px rgba(201,162,75,0.35);
+  }
+  .cb-left{
+    flex: 1 1 320px;
+    min-width: 260px;
+  }
+  .cb-heading{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .cb-label{
+    font-size: 16.5px;
+    color: var(--cream);
+    letter-spacing: 0.02em;
+  }
+  .cb-label strong{
+    color: var(--gold-soft);
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+  }
+  .cb-sub{
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .cb-vagas-alert{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top: 16px;
+    padding: 11px 18px;
+    background: rgba(183,110,121,0.16);
+    border: 1px solid var(--rose);
+    border-radius: 8px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .cb-vagas-alert strong{
+    font-family:'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--rose);
+  }
+  .cb-progress{
+    margin-top: 12px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .cb-progress-bar{
+    width:100%;
+    max-width: 340px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--line);
+    overflow:hidden;
+  }
+  .cb-progress-fill{
+    height:100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--rose), var(--gold-soft));
+  }
+  .cb-progress-label{
+    font-size: 12.5px;
+    color: var(--muted);
+    display:flex;
+    align-items:center;
+  }
+  .cb-progress-label strong{ color: var(--gold-soft); }
+  .cb-live-dot{
+    display:inline-block;
+    width:7px; height:7px;
+    border-radius:50%;
+    background: var(--rose);
+    margin-right:8px;
+    flex-shrink:0;
+    animation: pulseDot 1.6s infinite;
+  }
+  @keyframes pulseDot{
+    0%{ box-shadow:0 0 0 0 rgba(183,110,121,0.55); }
+    70%{ box-shadow:0 0 0 8px rgba(183,110,121,0); }
+    100%{ box-shadow:0 0 0 0 rgba(183,110,121,0); }
+  }
+
+  .cb-time{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    flex: 0 0 auto;
+  }
+  .cb-unit{
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align:center;
+    min-width: 84px;
+  }
+  .cb-unit .num{
+    font-family:'Playfair Display', serif;
+    font-size: 34px;
+    color: var(--gold-soft);
+    font-variant-numeric: tabular-nums;
+    line-height:1;
+  }
+  .cb-unit .lbl{
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .cb-sep{
+    font-family:'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+  }
+
+  @media (max-width: 640px){
+    .countdown-banner{ flex-direction: column; text-align:center; }
+    .cb-heading{ flex-direction: column; }
+    .cb-vagas-alert{ margin-left:auto; margin-right:auto; }
+    .cb-progress-bar{ margin: 0 auto; }
+    .cb-time{ justify-content:center; width:100%; }
+  }
+
+  /* ---------- SOCIAL PROOF POPUP ---------- */
+  .proof-toast{
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 999;
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
+    max-width: 300px;
+    transform: translateY(140%);
+    opacity: 0;
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s ease;
+  }
+  .proof-toast.show{
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .proof-icon{
+    width: 38px; height:38px;
+    border-radius: 50%;
+    flex-shrink:0;
+    background: linear-gradient(135deg, var(--gold-soft), var(--rose));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    color:#241627;
+  }
+  .proof-text{ font-size: 13px; line-height:1.4; }
+  .proof-text strong{ color: var(--gold-soft); }
+  .proof-time{ color: var(--muted); font-size:11.5px; margin-top:2px; }
+
+  @media (max-width: 640px){
+    .proof-toast{ left: 16px; right:16px; max-width:none; bottom:16px; }
+  }
+
+  /* ---------- PLANS ---------- */
+  .section{
+    padding: 70px 32px 100px;
+  }
+  .section-head{
+    text-align:center;
+    max-width: 560px;
+    margin: 0 auto 56px;
+  }
+  .section-head .eyebrow{ justify-content:center; }
+  .section-head .eyebrow::before{ display:none; }
+  .section-head h2{
+    font-size: clamp(30px, 3.4vw, 42px);
+    color: var(--cream);
+    font-weight:600;
+  }
+  .section-head p{
+    color: var(--muted);
+    margin-top:14px;
+    font-size:15.5px;
+  }
+
+  .plans{
+    max-width: 1180px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    align-items:stretch;
+  }
+
+  .plan{
+    position:relative;
+    background: var(--panel);
+    border: 1px solid rgba(201,162,75,0.18);
+    border-radius: 14px;
+    padding: 38px 30px 32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .plan::before, .plan::after{
+    content:"";
+    position:absolute;
+    width:18px; height:18px;
+    border: 1px solid var(--line);
+  }
+  .plan::before{ top:10px; left:10px; border-right:none; border-bottom:none; }
+  .plan::after{ bottom:10px; right:10px; border-left:none; border-top:none; }
+
+  .plan.featured{
+    background: linear-gradient(180deg, var(--panel-light), var(--panel));
+    border-color: var(--gold);
+    transform: translateY(-14px);
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,0.55);
+  }
+  .sash{
+    position:absolute;
+    top:22px;
+    right:-1px;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color:#241627;
+    font-size:11.5px;
+    font-weight:800;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius: 6px 0 0 6px;
+  }
+
+  .plan-name{
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    font-size:15px;
+    color: var(--rose);
+    letter-spacing:0.04em;
+  }
+  .plan-title{
+    margin-top:6px;
+    font-size:26px;
+    color: var(--cream);
+  }
+  .price-old-row{
+    margin-top: 18px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .price-old-row .old{
+    color: var(--muted);
+    text-decoration: line-through;
+    font-size:15px;
+  }
+  .discount-badge{
+    background: rgba(183,110,121,0.18);
+    color: var(--rose);
+    font-size:11.5px;
+    font-weight:800;
+    padding:3px 9px;
+    border-radius:999px;
+    letter-spacing:0.02em;
+  }
+  .plan-price{
+    margin-top: 6px;
+    display:flex;
+    align-items:baseline;
+    gap:8px;
+  }
+  .plan-price .new{
+    font-family:'Playfair Display', serif;
+    font-size: 38px;
+    color: var(--gold-soft);
+  }
+  .plan-price .cycle{
+    color: var(--muted);
+    font-size:13px;
+  }
+
+  /* ---------- TRUST BAR ---------- */
+  .trust-bar{
+    max-width: 1180px;
+    margin: 56px auto 0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap: 36px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .trust-bar span{ display:flex; align-items:center; gap:8px; }
+  .trust-bar span::before{ content:"✦"; color: var(--gold); }
+
+  .plan-list{
+    list-style:none;
+    padding:0;
+    margin: 26px 0 30px;
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+    flex:1;
+  }
+  .plan-list li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:14.5px;
+    color: var(--cream);
+  }
+  .plan-list li::before{
+    content:"✓";
+    color: var(--gold);
+    font-weight:700;
+    margin-top:1px;
+  }
+  .plan-list li.muted{ color: var(--muted); }
+  .plan-list li.muted::before{ content:"—"; color: var(--muted); }
+
+  .plan-btn{
+    display:block;
+    text-align:center;
+    padding: 14px 0;
+    border-radius:6px;
+    font-weight:700;
+    font-size:14.5px;
+    letter-spacing:0.02em;
+    border: 1px solid var(--gold);
+    color: var(--gold-soft);
+    transition: all .25s ease;
+  }
+  .plan-btn:hover{
+    background: var(--gold);
+    color:#241627;
+  }
+  .plan.featured .plan-btn{
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color:#241627;
+    border:none;
+    box-shadow: 0 10px 26px -8px rgba(201,162,75,0.6);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top: 1px solid rgba(201,162,75,0.18);
+    padding: 34px 32px;
+    text-align:center;
+    color: var(--muted);
+    font-size:13px;
+  }
+  .footer-brand{
+    font-family:'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold-soft);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 880px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .photo-frame{ max-width: 380px; margin: 0 auto; }
+    .plans{ grid-template-columns: 1fr; }
+    .plan.featured{ transform:none; order:-1; }
+    .topbar{ flex-direction:column; gap:14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand"><span class="brand-icon">A</span>Atelier <span>Privê</span></div>
+    <div class="countdown-pill"><span class="dot"></span> VAGAS LIMITADAS</div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Conteúdo exclusivo</div>
+        <h1 class="hero-title">Uma experiência <em>só sua</em>,<br>direto comigo.</h1>
+        <p class="hero-text">
+          Seja bem-vindo(a) ao meu espaço mais pessoal. Aqui você tem acesso a conteúdos exclusivos,
+          bastidores e uma conexão mais próxima — escolha o plano que combina com você e comece agora.
+        </p>
+        <div class="hero-cta">
+          <a href="#planos" class="btn-primary">Ver planos</a>
+        </div>
+      </div>
+
+      <div class="photo-frame">
+        <div class="subs-badge"><strong>+2k</strong><em>assinantes</em></div>
+        <div class="photo-inner">
+          <img src="img\xJKwkgBE.jpeg" alt="Foto de perfil" style="width:100%; height:100%; object-fit:cover; object-position: top center;">
+        </div>
+        <div class="photo-caption">✦ Membro exclusivo</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="planos">
+
+    <div class="countdown-banner-wrap">
+      <div class="flash-tag">🔥 Oferta relâmpago</div>
+      <div class="countdown-banner">
+        <div class="cb-left">
+          <div class="cb-heading">
+            <span class="dot"></span>
+            <span class="cb-label">Esta <strong>promoção</strong> acaba em</span>
+          </div>
+          <div class="cb-vagas-alert">
+            <span class="cb-live-dot"></span>
+            Restam apenas <strong id="cbVagas">14</strong> vagas nesta promoção
+          </div>
+          <div class="cb-progress">
+            <div class="cb-progress-bar"><div class="cb-progress-fill" id="cbProgressFill" style="width:82%"></div></div>
+          </div>
+          <p class="cb-sub">Depois que o tempo acabar, os planos voltam ao valor cheio.</p>
+        </div>
+        <div class="cb-time">
+          <div class="cb-unit">
+            <div class="num" id="cb-min">14</div>
+            <div class="lbl">min</div>
+          </div>
+          <span class="cb-sep">:</span>
+          <div class="cb-unit">
+            <div class="num" id="cb-sec">00</div>
+            <div class="lbl">seg</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div class="eyebrow">Planos de assinatura</div>
+      <h2>Escolha seu nível de acesso</h2>
+      <p>Três formas de fazer parte do meu conteúdo exclusivo. Cancele quando quiser.</p>
+    </div>
+
+    <div class="plans">
+
+      <!-- BÁSICO -->
+      <div class="plan">
+        <div class="plan-name">Nível 01</div>
+        <h3 class="plan-title">Básico</h3>
+        <div class="price-old-row">
+          <span class="old">R$ 12,90</span>
+          <span class="discount-badge">-54%</span>
+        </div>
+        <div class="plan-price">
+          <span class="new">R$ 5,99</span>
+          <span class="cycle">/mês</span>
+        </div>
+        <ul class="plan-list">
+          <li>15 mídias exclusivas</li>
+          <li>1 semana de acesso ao grupo VIP</li>
+          <li>Chat com resposta em até 48h</li>
+          <li class="muted">Conteúdo personalizado</li>
+        </ul>
+        <a href="https://pay.cakto.com.br/xpawntj_933273" class="plan-btn">Assinar Básico</a>
+      </div>
+
+      <!-- PREMIUM -->
+      <div class="plan featured">
+        <div class="sash">Mais popular</div>
+        <div class="plan-name">Nível 02</div>
+        <h3 class="plan-title">Premium</h3>
+        <div class="price-old-row">
+          <span class="old">R$ 29,90</span>
+          <span class="discount-badge">-53%</span>
+        </div>
+        <div class="plan-price">
+          <span class="new">R$ 13,99</span>
+          <span class="cycle">/mês</span>
+        </div>
+        <ul class="plan-list">
+          <li>35 mídias exclusivas</li>
+          <li>2 semanas de acesso ao grupo VIP</li>
+          <li>Mídias sem censura e explícitas</li>
+          <li>Chat com resposta em até 24h</li>
+        </ul>
+        <a href="https://pay.cakto.com.br/r952pyk_993611" class="plan-btn">Assinar Premium</a>
+      </div>
+
+      <!-- SUPER PREMIUM -->
+      <div class="plan">
+        <div class="plan-name">Nível 03</div>
+        <h3 class="plan-title">Super Premium</h3>
+        <div class="price-old-row">
+          <span class="old">R$ 49,90</span>
+          <span class="discount-badge">-58%</span>
+        </div>
+        <div class="plan-price">
+          <span class="new">R$ 20,99</span>
+          <span class="cycle">/mês</span>
+        </div>
+        <ul class="plan-list">
+          <li>70 mídias exclusivas</li>
+          <li>Acesso vitalício ao grupo VIP</li>
+          <li>Chat prioritário (resposta rápida)</li>
+          <li>Acesso antecipado a novidades</li>
+          <li>Conteúdo surpresa todo mês</li>
+        </ul>
+        <a href="https://pay.cakto.com.br/egv8twa" class="plan-btn">Assinar Super Premium</a>
+      </div>
+
+    </div>
+
+    <div class="trust-bar">
+      <span>Pagamento 100% seguro</span>
+      <span>Cancele quando quiser</span>
+      <span>Suporte dedicado</span>
+      <span>Conteúdo atualizado</span>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">Atelier Privê</div>
+    <div>© 2026 Atelier Privê. Todos os direitos reservados. Pagamento processado com segurança.</div>
+  </footer>
+
+  <div class="proof-toast" id="proofToast">
+    <div class="proof-icon">✓</div>
+    <div>
+      <div class="proof-text"><strong id="proofName">Alguém</strong> de <span id="proofCity">São Paulo</span> acabou de assinar</div>
+      <div class="proof-time" id="proofTime">agora mesmo</div>
+    </div>
+  </div>
+
+  <script>
+    // Popup de prova social — dados simulados, apenas para efeito visual
+    (function(){
+      const nomes = ["J.", "M.", "L.", "R.", "T.", "A.", "F.", "P."];
+      const cidades = ["São Paulo", "Rio de Janeiro", "Belo Horizonte", "Curitiba", "Porto Alegre", "Salvador", "Fortaleza", "Brasília", "Recife", "Goiânia"];
+      const tempos = ["agora mesmo", "há 1 minuto", "há 2 minutos", "há 3 minutos"];
+
+      const toast = document.getElementById('proofToast');
+      const elNome = document.getElementById('proofName');
+      const elCidade = document.getElementById('proofCity');
+      const elTempo = document.getElementById('proofTime');
+
+      function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+      function showToast(){
+        elNome.textContent = pick(nomes);
+        elCidade.textContent = pick(cidades);
+        elTempo.textContent = pick(tempos);
+        toast.classList.add('show');
+
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 5000);
+      }
+
+      setTimeout(showToast, 2000);
+      setInterval(showToast, 20000);
+    })();
+  </script>
+
+  <script>
+    // Cronômetro regressivo — visual, começa em 14:00 e reinicia a cada carregamento de página
+    (function(){
+      let totalSeconds = 14 * 60;
+      const minEl = document.getElementById('cb-min');
+      const secEl = document.getElementById('cb-sec');
+
+      function render(){
+        const m = Math.floor(totalSeconds / 60).toString().padStart(2,'0');
+        const s = (totalSeconds % 60).toString().padStart(2,'0');
+        minEl.textContent = m;
+        secEl.textContent = s;
+      }
+
+      render();
+      const timer = setInterval(() => {
+        totalSeconds--;
+        if(totalSeconds <= 0){
+          totalSeconds = 0;
+          render();
+          clearInterval(timer);
+          return;
+        }
+        render();
+      }, 1000);
+    })();
+  </script>
+  <script>
+    // Vagas restantes — diminui aos poucos, apenas para efeito visual de escassez
+    (function(){
+      const totalVagas = 60;
+      const vagasMinimas = 3;
+      let vagasRestantes = 14;
+
+      const vagasEl = document.getElementById('cbVagas');
+      const fillEl = document.getElementById('cbProgressFill');
+
+      function render(){
+        vagasEl.textContent = vagasRestantes;
+        const preenchidas = totalVagas - vagasRestantes;
+        const pct = Math.min(100, Math.round((preenchidas / totalVagas) * 100));
+        fillEl.style.width = pct + '%';
+        vagasEl.style.color = vagasRestantes <= 5 ? 'var(--rose)' : '';
+      }
+
+      render();
+      setInterval(() => {
+        if(vagasRestantes > vagasMinimas){
+          vagasRestantes -= 1;
+          render();
+        }
+      }, 20000);
+    })();
+  </script>
+
+</body>
+</html>
